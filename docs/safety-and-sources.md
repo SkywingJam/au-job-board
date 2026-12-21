@@ -45,7 +45,7 @@ document such a layer, and nothing here sandboxes the process.
 
 | Source | How it is accessed |
 |---|---|
-| SEEK | The adapter calls the SEEK website's own search endpoint and GraphQL detail query and identifies itself with a browser-style User-Agent. Listings and descriptions are fetched in two separate steps (`fetch`, then `details`). |
+| SEEK | The adapter calls the SEEK website's own GraphQL search (`jobSearchV7`) and detail (`jobDetails`) queries and identifies itself with a browser-style User-Agent. Listings and descriptions are fetched in two separate steps (`fetch`, then `details`). |
 | Indeed | Through the `python-jobspy` library. |
 | LinkedIn | Optional, through `python-jobspy`. Disabled in the example configuration. Description fetching is slow because it makes one request per job. |
 
