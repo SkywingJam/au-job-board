@@ -10,7 +10,7 @@ still only needs the two short offline checks in
 `tools/run_public_tests.py` runs an explicit, fixed list of synthetic,
 offline tests. There is no test discovery or globbing: the inventory is a
 literal list, so a maintainer-only test that needs a private corpus can never
-be collected by accident. The entry currently has 59 checks: 49 Python tests
+be collected by accident. The entry currently has 60 checks: 50 Python tests
 plus ten Node behavior tests.
 
 Run it from the project root with the project interpreter:
@@ -21,10 +21,10 @@ Run it from the project root with the project interpreter:
 ```
 
 The optional MCP adapter has two opt-in integration entries:
-`python tools/run_public_tests.py --with-mcp` (61 entries on macOS).
+`python tools/run_public_tests.py --with-mcp` (62 entries on macOS).
 It requires `requirements-mcp.txt` in addition to the runtime dependencies;
 missing SDK dependencies fail the opt-in run. The default local command keeps
-59 entries. Release CI installs the optional SDK and runs the platform-applicable inventory.
+60 entries. Release CI installs the optional SDK and runs the platform-applicable inventory.
 See [MCP](mcp.md).
 
 Entries run concurrently: `--jobs N` sets the worker count (default
@@ -79,6 +79,7 @@ nothing in the suite fetches listings.
 | `tools/test_plugin_settings_race.mjs` | A delayed initial plugin read cannot overwrite a switch saved on the page | all |
 | `tools/test_batch_labels.py` | Opt-in batch label write: gate and config, one-transaction group-aware action/priority assignment, explicit clears, no-op repeats, whole-batch rejection, rollback/retry, concurrent partial edits, schema/missing DB, HTTP boundaries and the client transport; malformed HTTP and invalid responses after a committed write retain safe unknown-result guidance without retry (the MCP tool is in the opt-in MCP entries) | all |
 | `tools/test_batches.py` | Exact fetch membership, source transactions and schema 3 recovery | all |
+| `tools/test_seek_source.py` | SEEK jobSearchV7 request, field mapping, paging and source failure marking | all |
 | `tools/test_location_http.py` | Group-level writes, location query guidance and same-origin protection | all |
 | `tools/test_locations.py` | Offline Australian geography, ambiguity, three-tier matching and the ABS metropolitan-area reference | all |
 | `tools/test_location_search.py` | Representative selection, CBD / metropolitan / fallback block ordering and pagination | all |

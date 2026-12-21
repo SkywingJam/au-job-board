@@ -70,6 +70,7 @@ PYTHON_TESTS = (
     ("tools/test_batch_labels.py",
      "opt-in batch label write API: atomic group-aware progress/priority, gates and client", None),
     ("tools/test_batches.py", "exact fetch membership and schema 3 recovery", None),
+    ("tools/test_seek_source.py", "SEEK jobSearchV7 request, field mapping and failures", None),
     ("tools/test_location_http.py", "location HTTP scope and same-origin protection", None),
     ("tools/test_locations.py", "offline Australian location reference and matching", None),
     ("tools/test_location_search.py", "group representative selection and three-block location search", None),
